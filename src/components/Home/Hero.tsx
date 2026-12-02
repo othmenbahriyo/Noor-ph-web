@@ -158,18 +158,6 @@ export default function Hero() {
         <div className={styles.heroMobileBg} />
 
         <div className="container">
-          <div className={styles.mobileHeader}>
-            <div className={styles.mobileAppIdentity}>
-              <Image
-                src="/images/logo.webp"
-                alt="Noor Phonetic Quran Logo"
-                className={styles.mobileLogo}
-                width={60}
-                height={60}
-              />
-              <span className={styles.mobileAppName}>Noor Phonetic Quran</span>
-            </div>
-          </div>
 
           <div className={styles.mobileHeroContent}>
             <p className={styles.mobileHeadline} role="heading" aria-level={1}>

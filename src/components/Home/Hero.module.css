@@ -557,35 +557,6 @@
   opacity: 1;
 }
 
-.mobileHeader {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.mobileAppIdentity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.mobileLogo {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: none;
-  box-shadow: var(--shadow-sm);
-}
-
-.mobileAppName {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 0;
-  color: var(--text-color);
-}
-
 .mobileHeroContent {
   text-align: center;
   margin-bottom: 14px;
@@ -643,7 +614,8 @@
 .mobileDeviceContainer {
   position: relative;
   margin: 0 auto 16px;
-  max-width: 170px;
+  width: 75%;
+  max-width: 300px;
   animation: deviceAppear 0.8s ease forwards;
   opacity: 0;
   transform: translateY(30px);
@@ -653,7 +625,7 @@
 .mobileDeviceFrame {
   position: relative;
   border-radius: 25px;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: var(--shadow-lg);
   border: 5px solid var(--white);
 }
@@ -661,6 +633,8 @@
 .mobileDeviceScreen {
   width: 100%;
   display: block;
+  height: auto;
+  border-radius: 20px;
 }
 
 .mobileIndicator {
@@ -705,6 +679,8 @@
   display: flex;
   justify-content: center;
   gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
   animation: slideUp 0.5s ease forwards;
   opacity: 0;
   transform: translateY(20px);
@@ -714,6 +690,7 @@
 .mobileDownloadBtn {
   display: flex;
   align-items: center;
+  min-height: 48px;
   gap: 8px;
   background: white;
   color: var(--primary-color);
@@ -914,5 +891,13 @@
 @media (min-width: 992px) {
   .heroMobile {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileIndicator {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

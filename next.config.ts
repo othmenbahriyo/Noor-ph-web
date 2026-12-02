@@ -7,9 +7,12 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 // only third parties this site loads — scoped tightly to those instead of a
 // permissive default-src so a future unrelated script-injection can't phone
 // home anywhere it wants.
+// React's dev mode needs eval() for callstack reconstruction; production stays strict.
+const DEV_SCRIPT_SRC = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com",
+  `script-src 'self' 'unsafe-inline'${DEV_SCRIPT_SRC} https://www.gstatic.com https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: https://i.ytimg.com https://www.google-analytics.com",
