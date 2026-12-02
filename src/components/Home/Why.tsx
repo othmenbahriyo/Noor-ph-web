@@ -21,6 +21,15 @@ export default async function Why() {
         </div>
 
         <div className={styles.path}>
+          <svg
+            className={styles.pathLine}
+            viewBox="0 0 100 40"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M0,20 C16,-4 34,-4 50,20 S84,44 100,20" vectorEffect="non-scaling-stroke" />
+          </svg>
           {items.map((item, index) => (
             <div className={styles.step} key={item.title}>
               <span className={styles.stepLabel}>{item.stepLabel}</span>
